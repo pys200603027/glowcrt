@@ -1,0 +1,21 @@
+GlowCRT 0.12.0
+Copyright (C) 2026 RetroCRT contributors
+GlowCRT continues the RetroCRT project.
+SPDX-License-Identifier: GPL-3.0-only
+
+This program is free software. You may redistribute it and/or modify it
+under the terms of version 3 of the GNU General Public License as published
+by the Free Software Foundation. It comes WITHOUT ANY WARRANTY, including
+the implied warranties of MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.
+See LICENSE for the full terms.
+
+The corresponding source archive for this build is
+GlowCRT-v0.12.0-source.zip. Distribute it alongside this build.
+Build instructions are in README.md and README.zh-CN.md.
+
+The project code, bundled original shaders, interface and project artwork
+are covered by this license to the extent of the contributors' rights.
+No trademark rights or endorsement are granted. This is an independent
+project with no affiliation with Bilibili or hardware manufacturers.
+Google Chrome is a trademark of Google LLC.
+User imports are separate and keep their respective licenses.

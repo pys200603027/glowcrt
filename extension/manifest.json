@@ -1,0 +1,68 @@
+{
+  "manifest_version": 3,
+  "name": "GlowCRT",
+  "version": "0.12.0",
+  "minimum_chrome_version": "114",
+  "background": {
+    "service_worker": "import-worker.js"
+  },
+  "options_page": "manager.html",
+  "content_security_policy": {
+    "extension_pages": "script-src 'self'; object-src 'none'; connect-src 'none'"
+  },
+  "default_locale": "en",
+  "description": "__MSG_description__",
+  "content_scripts": [
+    {
+      "matches": [
+        "https://www.bilibili.com/video/*",
+        "https://www.bilibili.com/bangumi/play/*"
+      ],
+      "js": [
+        "content.js"
+      ],
+      "css": [
+        "content.css",
+        "ui-tokens.css",
+        "parameter-editor.css",
+        "bezel-controls.css",
+        "tv-menu.css"
+      ],
+      "run_at": "document_idle"
+    }
+  ],
+  "web_accessible_resources": [
+    {
+      "resources": [
+        "assets/presets/*"
+      ],
+      "matches": [
+        "https://www.bilibili.com/*"
+      ]
+    }
+  ],
+  "permissions": [
+    "storage",
+    "activeTab"
+  ],
+  "icons": {
+    "16": "assets/brand/glowcrt-16.png",
+    "32": "assets/brand/glowcrt-32.png",
+    "48": "assets/brand/glowcrt-48.png",
+    "128": "assets/brand/glowcrt-128.png"
+  },
+  "commands": {
+    "toggle-filter": {"description": "__MSG_toggleFilter__"},
+    "compare-original": {"description": "__MSG_compareOriginal__"}
+  },
+  "action": {
+    "default_title": "GlowCRT",
+    "default_popup": "popup.html",
+    "default_icon": {
+      "16": "assets/brand/glowcrt-16.png",
+      "32": "assets/brand/glowcrt-32.png",
+      "48": "assets/brand/glowcrt-48.png",
+      "128": "assets/brand/glowcrt-128.png"
+    }
+  }
+}

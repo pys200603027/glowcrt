@@ -1,0 +1,95 @@
+/* Player TV remote and focus treatment. */
+.rc-tuner {
+  --phosphor:var(--accent-text); --paper:var(--text); --beam:var(--rc-ink);
+  display:flex; flex-direction:column; width:100%; min-width:0; height:100%; box-sizing:border-box;
+  background:repeating-linear-gradient(0deg,#020f131c 0 1px,transparent 1px 3px),var(--rc-glass);
+  color:var(--phosphor); border:2px solid currentColor; padding:9px 10px;
+  font:700 16px/1.2 "SFMono-Regular",Menlo,Consolas,"PingFang SC","PingFang TC","Microsoft YaHei",monospace;
+  -webkit-font-smoothing:antialiased; text-shadow:1px 2px var(--rc-ink);
+  box-shadow:inset 0 0 0 2px var(--rc-ink); user-select:none;
+}
+.rc-tuner * {box-sizing:border-box;}
+.rc-tuner .rc-signal {display:flex; align-items:center; justify-content:space-between; padding:2px 8px 10px; border-bottom:2px solid var(--phosphor)}
+.rc-tuner .rc-signal svg {height:14px;width:auto;filter:drop-shadow(1px 2px var(--rc-ink));fill:currentColor}
+.rc-tuner .rc-signal span {min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;color:#ffe37e;font-size:.82em}
+.rc-tuner .rc-signal {gap:9px; padding-block:0 4px}
+.rc-tuner .rc-signal span:empty {display:none}
+.rc-tuner .rc-signal:has([role=status]:not(:empty)) > svg {display:none}
+.rc-tuner .rc-master {display:flex;align-items:center;flex:none;gap:7px;cursor:pointer}
+.rc-tuner .rc-master b {font:inherit;font-size:.92em}
+.rc-tuner .rc-master button:focus-visible {outline:2px dotted var(--focus);outline-offset:2px}
+.rc-tuner .rc-master:has([aria-disabled=true]) {opacity:.52;cursor:default}
+.rc-tuner .rc-master button[aria-disabled=true] {cursor:default}
+.rc-tuner .rc-signal>svg {flex:none}
+.rc-tuner .rc-lines { display:grid;flex:1;grid-auto-rows:1fr; padding:6px 0; min-height:0; }
+.rc-tuner .rc-channel {display:grid;grid-template-columns:33% 10% minmax(0,1fr) 10%;align-items:stretch;min-height:0}
+.rc-tuner .rc-channel[data-lit] {background:repeating-linear-gradient(0deg,#06100812 0 1px,transparent 1px 3px),var(--phosphor);color:var(--beam);text-shadow:none}
+.rc-tuner button[type=button] {min-width:0;height:auto;font:inherit;display:flex;align-items:center;justify-content:center;gap:8px;text-shadow:inherit;color:inherit;white-space:nowrap;background:none;border:0;padding:0;cursor:pointer;border-radius:0}
+.rc-tuner button[type=button] svg {width:16px;height:16px;fill:currentColor;stroke:none;}
+.rc-tuner .rc-channel:not([data-lit]) button[data-value] {color:var(--paper)}
+.rc-tuner .rc-channel span {min-width:0; overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.rc-tuner .rc-keys {display:flex;justify-content:space-around;padding-top:7px;border-top:2px solid var(--phosphor);font-size:14px}
+.rc-tuner .rc-keys button[type=button] {min-height:24px;padding:0 5px;}
+.rc-tuner button[type=button]:enabled:hover {background:#f1fff240;}
+
+[data-density=compact] .rc-tuner {font-size:13px;padding:5px 6px}
+[data-density=compact] .rc-tuner .rc-signal {padding:0 5px 3px}
+[data-density=compact] .rc-tuner .rc-signal svg{height:11px}
+[data-density=compact] .rc-tuner .rc-lines{padding:3px 0}
+[data-density=compact] .rc-tuner .rc-keys{font-size:12px;padding-top:3px}
+[data-density=compact] .rc-tuner button {gap:5px}
+[data-density=compact] .rc-tuner button[type=button] svg{width:14px;height:14px}
+
+.rc-tuner[hidden] {display:none!important}
+.retrocrt-picker[data-tuner] {
+  border:0; background:transparent; box-shadow:none; border-radius:0;
+  scrollbar-gutter:auto; scrollbar-width:thin;
+}
+.retrocrt-picker[data-tuner] .rc-tuner {min-height:284px}
+.retrocrt-picker[data-tuner][data-density=compact] .rc-tuner {min-height:212px}
+/* Focus fills the row. A separate filled / outlined word shows actual power. */
+.rc-tuner .rc-channel button[data-action=toggle] {padding-right:3px;justify-content:space-between}
+.rc-tuner .rc-state {
+  flex:none;display:grid;place-items:center;width:2em;height:1.36em;border:1px solid transparent;
+  color:var(--beam);background:var(--phosphor);font:inherit;font-size:.9em;text-shadow:none;
+}
+[lang=en] .rc-tuner .rc-state {width:3.5ch}
+[lang=en] .rc-tuner .rc-channel {grid-template-columns:35% 9% minmax(0,1fr) 9%}
+[lang=en] .rc-tuner .rc-channel button[type=button][data-action=toggle] {gap:3px;padding-right:1px}
+.rc-tuner [data-lit] .rc-state {color:var(--phosphor);background:var(--beam)}
+.rc-tuner [data-off] .rc-state {color:inherit;background:transparent;border-color:currentColor}
+.rc-tuner .rc-channel[data-off]:not([data-lit]) button[data-value] {color:var(--muted)}
+.rc-tuner .rc-channel[data-off][data-lit] button[data-value] {opacity:.75}
+.rc-tuner .rc-channel[data-tune=place] button[data-action=toggle] {justify-content:flex-start}
+.rc-tuner [data-tune=place] button:first-child svg {order:-1;flex:none}
+[data-density=compact] .rc-tuner .rc-signal {gap:5px}
+.rc-tuner .rc-signal svg,.rc-tuner .rc-channel button svg {shape-rendering:crispEdges;}
+.rc-tuner .rc-channel button[type=button][data-action=toggle] {padding-left:8px;}
+.rc-tuner .rc-keys button[type=button] {flex:1;}
+.rc-tuner .rc-keys button+button {border-left:1px solid var(--line)}
+[data-density=compact] .rc-tuner button[type=button] {gap:5px}
+[data-density=compact] .rc-tuner .rc-channel button[type=button][data-action=toggle] {padding-left:5px}
+.rc-tuner [data-dir] svg {flex-shrink:0;}
+.rc-tuner .rc-channel button[type=button]:active {background:var(--paper);color:var(--beam);text-shadow:none}
+.rc-tuner .rc-channel button[type=button]:focus-visible {outline:none}
+.rc-tuner[data-keys] .rc-channel button[type=button]:focus-visible,.rc-tuner .rc-keys button:focus-visible {outline:2px dotted currentColor;outline-offset:-2px;}
+.rc-tuner .rc-keys button[type=button] {white-space:nowrap;padding:0 2px;}
+[lang="en"] .rc-tuner .rc-channel button[type=button] {font-family:var(--font-ui);font-weight:650;}
+[lang="en"] .rc-tuner .rc-channel button[data-value] {font-size:.94em;}
+.retrocrt-picker[data-tuner] > .retrocrt-parameter-notice {position:absolute;clip-path:inset(50%);width:1px;height:1px;overflow:hidden;}
+
+.retrocrt-picker .rc-tuner .rc-keys .retrocrt-original {
+  width:auto;min-width:0;height:auto;font:inherit;color:inherit;border-radius:0;
+  flex:0 0 auto;margin-left:4px;padding-inline:6px;gap:4px;border:1px solid currentColor;
+}
+.rc-tuner .rc-keys button.retrocrt-original svg {
+  display:block;flex:none;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linejoin:round;
+}
+[data-density=compact] .rc-tuner .rc-keys button.retrocrt-original {padding-inline:4px;gap:3px}
+.retrocrt-picker .rc-tuner .rc-keys .retrocrt-original[aria-pressed=true] {background:var(--phosphor);color:var(--beam);text-shadow:none}
+
+.rc-tuner .rc-channel > button {grid-row:1}
+.rc-tuner .rc-channel > [data-action=toggle] {grid-column:1}
+.rc-tuner .rc-channel > [data-dir="-1"] {grid-column:2}
+.rc-tuner .rc-channel > [data-value] {grid-column:3}
+.rc-tuner .rc-channel > [data-dir="1"] {grid-column:4}

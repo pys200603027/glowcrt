@@ -1,0 +1,11 @@
+{
+  "description": {
+    "message": "為嗶哩嗶哩帶來經典 CRT 電視與專業監視器的觀看體驗，適合老動畫與像素遊戲。"
+  },
+  "toggleFilter": {
+    "message": "切換 GlowCRT 濾鏡"
+  },
+  "compareOriginal": {
+    "message": "與原始畫面對照"
+  }
+}

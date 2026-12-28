@@ -1,0 +1,11 @@
+{
+  "description": {
+    "message": "为哔哩哔哩带来经典 CRT 电视与专业监视器的观看体验，适合老动画与像素游戏。"
+  },
+  "toggleFilter": {
+    "message": "切换 GlowCRT 滤镜"
+  },
+  "compareOriginal": {
+    "message": "与原画对比"
+  }
+}

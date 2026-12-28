@@ -1,0 +1,10 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="128" height="128" viewBox="0 0 128 128" role="img" aria-label="GlowCRT">
+<defs><linearGradient id="case" x2=".15" y2="1"><stop stop-color="#32485d"/><stop offset=".45" stop-color="#132034"/><stop offset="1" stop-color="#09101f"/></linearGradient><radialGradient id="sky" cx="50%" cy="56%" r="65%"><stop stop-color="#ff9d3c"/><stop offset=".44" stop-color="#ac4039"/><stop offset=".76" stop-color="#501c3a"/><stop offset="1" stop-color="#281630"/></radialGradient>
+<linearGradient id="sun" x2="0" y2="1"><stop stop-color="#fffde1"/><stop offset="1" stop-color="#ffcb52"/></linearGradient><clipPath id="glass"><path d="M30 20Q64 16 98 20Q110 21 113 33Q119 62 113 90Q111 101 98 103Q64 107 30 103Q17 101 15 90Q9 62 15 33Q18 21 30 20Z"/></clipPath></defs>
+<path d="M25 9Q64 5 103 9Q121 10 124 29Q129 63 124 97Q121 115 103 117Q64 121 25 117Q7 115 4 97Q-1 63 4 29Q7 10 25 9Z" fill="url(#case)" stroke="#718599" stroke-width="2"/>
+<path d="M30 20Q64 16 98 20Q110 21 113 33Q119 62 113 90Q111 101 98 103Q64 107 30 103Q17 101 15 90Q9 62 15 33Q18 21 30 20Z" fill="url(#sky)" stroke="#ff9851" stroke-width="3"/>
+<g clip-path="url(#glass)"><path d="M33 61a31 31 0 0 1 62 0Z" fill="url(#sun)"/>
+<path d="M20 70H108" stroke="#ffb044" stroke-width="9" stroke-linecap="round"/>
+<path d="M34 84H94" stroke="#ff7950" stroke-width="8" stroke-linecap="round"/>
+<path d="M49 96H79" stroke="#ff5364" stroke-width="6" stroke-linecap="round"/></g>
+<path d="M52 112H76" stroke="#8ca0b2" stroke-width="3" stroke-linecap="round"/></svg>

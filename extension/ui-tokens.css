@@ -1,0 +1,105 @@
+/* RetroCRT Design System v1.0 · design/index.html */
+:where(html.retrocrt-ui, .retrocrt-portal) {
+  --bg:#f4f7f9;
+  --surface:#fff;
+  --raised:#edf2f5;
+  --text:#192832;
+  --muted:#546a79;
+  --line:#cdd9e0;
+  --accent:#00a1d6;
+  --accent-text:#006080;
+  --selected:#def2f8;
+  --hover:#eaf1f5;
+  --track:#81909b;
+  --warn:#935c12;
+  --danger:#a52c2c;
+  --r:8px;
+  --card:12px;
+  --s1:4px;
+  --s2:8px;
+  --s3:12px;
+  --s4:16px;
+  --s6:24px;
+  --focus:#008fbf;
+  --control:36px;
+  --font-main:14px;
+  --font-sub:12px;
+  --font-heading:20px;
+  --lh:1.5;
+  --font-ui: -apple-system, BlinkMacSystemFont, "Segoe UI", "PingFang SC", "Noto Sans CJK SC", sans-serif;
+  --canvas: var(--bg);
+  --notice: var(--raised);
+  --notice-text: var(--warn);
+  --problem: var(--danger);
+  --ui-accent: var(--accent);
+  --ui-gap-1: var(--s1);
+  --ui-gap-2: var(--s2);
+  --ui-gap-3: var(--s3);
+  --ui-gap-4: var(--s4);
+  --ui-radius: var(--r);
+  --ui-card-radius: var(--card);
+  --ui-body-size: var(--font-main);
+  --ui-small-size: var(--font-sub);
+  --ui-weight: 650;
+  --ui-disabled: .45;
+}
+:where(html.retrocrt-ui[data-theme="dark"], .retrocrt-portal) {
+  color-scheme: dark;
+  --bg:#171e25;
+  --surface:#202a33;
+  --raised:#293640;
+  --text:#edf3f7;
+  --muted:#afbfcb;
+  --line:#43525e;
+  --accent-text:#93e1f5;
+  --selected:#173c49;
+  --hover:#2d3b46;
+  --track:#596975;
+  --warn:#efc481;
+  --danger:#ffaaa6;
+  --focus:#72d4ee;
+}
+:where(html.retrocrt-ui, .retrocrt-portal) :focus-visible {
+  outline: 2px solid var(--focus);
+  outline-offset: 2px;
+}
+/* Both native checkboxes and buttons with role=switch use a 3px inset.
+   Scope the track, thumb and state together so host form rules cannot mask OFF. */
+:is(.retrocrt-portal, html.retrocrt-ui) :is(.retrocrt-switch, .switch)[role="switch"] {
+  --knob-size: var(--rc-knob, 18px);
+  appearance: none; box-sizing: border-box; flex: none; display: inline-block; position: relative;
+  width: calc(2 * var(--knob-size) + 6px); height: calc(var(--knob-size) + 6px);
+  padding: 0; margin: 0; cursor: pointer; border: 0; border-radius: 99px;
+  background: var(--track); transition: background-color .12s;
+}
+:is(.retrocrt-portal, html.retrocrt-ui) :is(.retrocrt-switch, .switch)[role="switch"]::after {
+  content: ""; display: block; position: absolute; top: 3px; left: 3px;
+  width: var(--knob-size); height: var(--knob-size); pointer-events: none;
+  border-radius: 50%; background: white; box-shadow: 0 1px 3px #0002; transition: transform .12s;
+}
+:is(.retrocrt-portal, html.retrocrt-ui) :is(.retrocrt-switch, .switch)[role="switch"]:is(:checked, [aria-checked="true"]) {
+  background: #0097c4;
+}
+:is(.retrocrt-portal, html.retrocrt-ui) :is(.retrocrt-switch, .switch)[role="switch"]:is(:checked, [aria-checked="true"])::after {
+  transform: translateX(var(--knob-size));
+}
+:is(.retrocrt-portal, html.retrocrt-ui) :is(.retrocrt-switch, .switch)[role="switch"]:hover:enabled { filter: brightness(1.07); }
+:is(.retrocrt-portal, html.retrocrt-ui) :is(.retrocrt-switch, .switch)[role="switch"]:disabled { cursor: default; }
+@media (prefers-reduced-motion: reduce) {
+  :is(.retrocrt-portal, html.retrocrt-ui) :is(.retrocrt-switch, .switch)[role="switch"],
+  :is(.retrocrt-portal, html.retrocrt-ui) :is(.retrocrt-switch, .switch)[role="switch"]::after { transition: none; }
+}
+:where(html.retrocrt-ui, .retrocrt-portal) input[type="range"] { accent-color: var(--accent); }
+:where(.retrocrt-picker, .retrocrt-list, .retrocrt-parameter-scroll, .popup-list, .library-results, .sidebar, html.retrocrt-ui main) {
+  scrollbar-gutter: stable; scrollbar-width: thin; scrollbar-color: var(--track) transparent;
+}
+
+/* The favorite filter shares the outline icon, while its button owns selection. */
+:where(html.retrocrt-ui, .retrocrt-portal) .retrocrt-star-icon {
+  display: block; width: 18px; height: 18px; margin: auto;
+  fill: none; stroke: currentColor; stroke-width: 1.8; stroke-linejoin: round;
+}
+.retrocrt-picker[data-density="compact"] .retrocrt-star-icon { width: 16px; height: 16px; }
+:is(.retrocrt-favorite, #favorite-current, [data-star], .rc-profiles [data-op="favorite"])[aria-pressed="true"] .retrocrt-star-icon {
+  color: #d7a746; fill: currentColor;
+}

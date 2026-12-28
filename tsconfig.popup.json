@@ -1,0 +1,33 @@
+{
+  "extends": "./tsconfig.json",
+  "compilerOptions": {
+    "outFile": "extension/popup.js"
+  },
+  "files": [
+    "src/browser-api.ts",
+    "src/messages.ts",
+    "src/message-model.ts",
+    "src/ui-labels.ts",
+    "src/copy.ts",
+    "src/zh-tw.ts",
+    "src/appearance.ts",
+    "src/player-menu-settings.ts",
+    "src/control-icons.ts",
+    "src/parameter-editor.ts",
+    "src/bezel-settings.ts",
+    "src/bezel-controls.ts",
+    "src/profile-view.ts",
+    "src/popup-protocol.ts",
+    "src/playback-page.ts",
+    "src/popup-view-model.ts",
+    "src/ui-controls.ts",
+    "src/ui-contracts.ts",
+    "src/popup-filter-view.ts",
+    "src/popup-connection.ts",
+    "src/popup-view.ts",
+    "src/popup-editor.ts",
+    "src/popup-library.ts",
+    "src/popup-navigation.ts",
+    "src/popup.ts"
+  ]
+}

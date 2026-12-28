@@ -1,0 +1,34 @@
+{
+  "extends": "./tsconfig.json",
+  "compilerOptions": {
+    "outFile": "extension/manager.js"
+  },
+  "files": [
+    "src/browser-api.ts",
+    "src/messages.ts",
+    "src/message-model.ts",
+    "src/ui-labels.ts",
+    "src/copy.ts",
+    "src/zh-tw.ts",
+    "src/appearance.ts",
+    "src/player-menu-settings.ts",
+    "src/import-model.ts",
+    "src/presets.ts",
+    "src/shader-assets.ts",
+    "src/playback.ts",
+    "src/import-store.ts",
+    "src/import-zip.ts",
+    "src/bezel-settings.ts",
+    "src/profile-model.ts",
+    "src/legacy-diagnostics.ts",
+    "src/import-manager.ts",
+    "src/parameter-presentation.ts",
+    "src/resource-details.generated.ts",
+    "src/third-party.ts",
+    "src/backup-ranges.generated.ts",
+    "src/backup.ts",
+    "src/ui-controls.ts",
+    "src/preferences.ts",
+    "src/settings-center.ts"
+  ]
+}

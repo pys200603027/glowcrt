@@ -1,0 +1,17 @@
+{
+  "extends": "./tsconfig.json",
+  "compilerOptions": {
+    "outFile": "extension/help.js"
+  },
+  "files": [
+    "src/browser-api.ts",
+    "src/messages.ts",
+    "src/message-model.ts",
+    "src/ui-labels.ts",
+    "src/copy.ts",
+    "src/zh-tw.ts",
+    "src/appearance.ts",
+    "src/help-copy.ts",
+    "src/help.ts"
+  ]
+}

@@ -1,0 +1,19 @@
+{
+  "extends": "./tsconfig.json",
+  "compilerOptions": {
+    "outFile": "extension/import-worker.js",
+    "lib": [
+      "ES2022",
+      "WebWorker"
+    ]
+  },
+  "files": [
+    "src/browser-api.ts",
+    "src/messages.ts",
+    "src/message-model.ts",
+    "src/import-model.ts",
+    "src/import-store.ts",
+    "src/playback-page.ts",
+    "src/import-worker.ts"
+  ]
+}

@@ -1,0 +1,180 @@
+<!doctype html>
+<html class="retrocrt-ui" lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>GlowCRT</title>
+  <link rel="stylesheet" href="ui-tokens.css">
+  <link rel="stylesheet" href="theme.css">
+  <link rel="stylesheet" href="popup.css">
+  <link rel="stylesheet" href="bezel-controls.css">
+  <link rel="stylesheet" href="parameter-editor.css">
+  <script defer src="popup.js"></script>
+</head>
+<body>
+  <main>
+    <div id="popup-home">
+      <header class="brand">
+        <img src="assets/brand/glowcrt-icon.svg" alt="" width="32" height="32">
+        <h1>GlowCRT</h1>
+        <button type="button" id="master" class="icon ghost" aria-pressed="false" aria-label="画面效果" title="画面效果" disabled><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2v10M6 5.5a9 9 0 1 0 12 0"/></svg><span>总开关</span></button>
+        <button type="button" id="profiles-open" class="icon ghost" title="观看方案" aria-label="观看方案" disabled></button>
+        <button type="button" id="compare" class="icon ghost" disabled title="查看原画" aria-label="查看原画"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="M12 2v20"/><path d="M15 8h3v8h-3z" fill="currentColor" stroke="none"/></svg><span>对比</span></button>
+      </header>
+      <div id="effect-switches" class="bezel-control" hidden>
+        <div class="rc-powers">
+          <label class="rc-bank" for="power">
+            <span>画面滤镜</span>
+            <input id="power" class="switch" type="checkbox" role="switch" disabled>
+          </label>
+          <button type="button" id="link-power" class="rc-link" aria-label="联动滤镜和外框开关" aria-pressed="false"></button>
+          <label class="rc-bank" for="bezel">
+            <span data-short="Bezel">电视外框</span>
+            <input id="bezel" class="switch" type="checkbox" role="switch" disabled>
+          </label>
+        </div>
+      </div>
+      <div id="connection-status" class="status-slot" role="status">正在查询当前标签页…</div>
+      <div id="controls" hidden>
+        <section id="quick-filters" class="quick-panel" aria-labelledby="filter-heading">
+          <h2 class="quick-heading">
+            <button type="button" id="parameters-open" class="quick-settings" title="画面调节" disabled>
+              <span id="filter-heading">滤镜预设</span>
+              <span data-settings-label>滤镜设置</span>
+            </button>
+          </h2>
+          <div class="search-row">
+            <div id="sources" role="group" aria-labelledby="filter-heading">
+              <button type="button" data-source="builtin"><span>内置</span><b data-source-count></b></button>
+              <button type="button" data-source="imported"><span>已导入</span><b data-source-count></b></button>
+              <button type="button" data-source="custom"><span>自定义</span><b data-source-count></b></button>
+            </div>
+            <input id="filter-search" type="search" aria-label="搜索滤镜" placeholder="搜索全部滤镜" hidden>
+            <button type="button" class="icon ghost" id="search-toggle" aria-label="搜索滤镜" title="搜索滤镜" aria-controls="filter-search" aria-expanded="false"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="10" cy="10" r="6.8"/><path d="m15 15 6 6"/></svg><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m6 6 12 12m0-12L6 18"/></svg></button>
+            <button type="button" id="favorite-scope" class="icon soft" aria-pressed="false" title="收藏筛选" aria-label="收藏筛选"></button>
+          </div>
+          <div id="filter-scroller" class="popup-list"><div id="filters" aria-label="快捷滤镜"></div></div>
+          <section class="filter-card">
+            <div class="filter-turn">
+              <button type="button" class="icon ghost" data-turn="-1" aria-label="上一个滤镜" title="上一个滤镜"></button>
+              <div class="filter-summary">
+                <div id="current-filter" class="current" aria-label="当前滤镜">
+                  <strong id="current-name">未选择滤镜</strong>
+                  <span id="current-original" hidden></span>
+                </div>
+                <div class="status-slot"><p id="feedback" role="status" hidden></p><p id="status" role="status"></p></div>
+              </div>
+              <button type="button" class="icon ghost" data-turn="1" aria-label="下一个滤镜" title="下一个滤镜"></button>
+            </div>
+            <button type="button" id="favorite-current" class="icon ghost" title="添加收藏" aria-label="添加收藏"></button>
+          </section>
+        </section>
+        <section id="quick-tv" class="quick-panel" aria-labelledby="tv-heading">
+          <h2 class="quick-heading">
+            <button type="button" id="bezel-open" class="quick-settings" title="电视外框、屏显与反射" disabled>
+              <span id="tv-heading">外框与屏显</span>
+              <span data-settings-label data-short="Bezel settings">外框设置</span>
+            </button>
+          </h2>
+          <div class="quick-line" id="model-strip" hidden>
+            <span class="model-label"><svg aria-hidden="true" viewBox="0 0 24 24"><rect x="2" y="4" width="20" height="14" rx="3"/><path d="M8 21h8M18 8v6"/></svg><span>电视机型</span></span>
+            <div id="cabinet-quick" hidden></div>
+            <div data-quick="layout" aria-label="显示模式"></div>
+          </div>
+          <div class="quick-line">
+            <label for="quick-osdStation"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="m12 3 2.9 5.9 6.5 1-4.7 4.5 1.1 6.5-5.8-3-5.8 3 1.1-6.5L2.6 10l6.5-1z"/></svg><span data-short="Logo">电视台标</span></label>
+            <div class="quick-pair">
+              <div data-quick="osdArt" aria-label="台标款式"></div>
+              <div data-quick="osdPlacement" aria-label="台标位置"></div>
+            </div>
+            <div data-quick="osdStation" aria-label="电视台标"></div>
+          </div>
+          <div class="quick-line">
+            <label for="quick-osdClock"><svg aria-hidden="true" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 6v6l4 2"/></svg><span data-short="Clock">全屏时钟</span></label>
+            <div data-quick="osdTime" aria-label="报时方式"></div>
+            <div data-quick="osdClock" aria-label="全屏时钟"></div>
+          </div>
+          <div class="quick-line">
+            <label for="quick-snow"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M12 2v20m-9-15 18 10M3 17 21 7M9 4l3 3 3-3m-6 16 3-3 3 3M3 10l4-1-1-4m12 14-1-4 4-1M6 19l1-4-4-1m18-4-4-1 1-4"/></svg><span data-short="Static">雪花效果</span></label>
+            <div data-quick="snowStyle" aria-label="雪花样式"></div>
+            <div data-quick="snow" aria-label="雪花效果"></div>
+          </div>
+          <div class="quick-line">
+            <label for="quick-reflection"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M2 13h20M5 10l7-7 7 7m-2 6-5 5-5-5"/></svg><span data-short="Reflection">屏幕反射</span></label>
+            <div data-quick="strength" aria-label="反射强度"><output for="quick-strength"></output></div>
+            <div data-quick="reflection" aria-label="屏幕反射"></div>
+          </div>
+        </section>
+      </div>
+      <footer class="home-foot">
+        <div class="links">
+          <button type="button" class="ghost" id="manage"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m12 3 9 5-9 5-9-5 9-5ZM3 12l9 5 9-5M3 16l9 5 9-5"/></svg><span>滤镜管理</span></button>
+          <button type="button" class="ghost" id="import-open" title="导入滤镜"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3v12m-5-5 5 5 5-5M4 15v5h16v-5"/></svg><span data-short="Import">导入滤镜</span></button>
+          <button type="button" class="ghost" id="sample-open" aria-controls="sample-controls" aria-expanded="false" hidden><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 12h4l3-7 4 14 3-7h4"/></svg><span>采样</span></button>
+          <button type="button" id="settings" class="ghost" title="打开设置" aria-label="打开设置"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="3"/><path d="m9 3-1 3-3 1-2 4 2 2v4l4 2 3-1 3 1 4-2v-4l2-2-2-4-3-1-1-3Z"/></svg><span>设置</span></button>
+        </div>
+      </footer>
+    </div>
+    <section id="popup-parameters" class="retrocrt-parameters" aria-label="画面调节" hidden></section>
+    <section id="profiles" class="popup-child rc-profiles" hidden></section>
+    <section id="popup-bezel" class="popup-child" aria-labelledby="bezel-heading" hidden>
+      <header class="sampling-head">
+        <button type="button" id="bezel-close" class="icon soft" title="返回控制中心" aria-label="返回控制中心"></button>
+        <div><h2 id="bezel-heading">外框设置</h2><p class="sample-sub bilingual-only" lang="en">TV settings</p></div>
+      </header>
+    </section>
+    <section id="sample-controls" aria-labelledby="sample-heading" hidden>
+      <header class="sampling-head">
+        <button type="button" id="sample-close" class="icon soft" aria-label="返回控制中心" title="返回控制中心"></button>
+        <div><h2 id="sample-heading">性能采样</h2><p class="sample-sub bilingual-only" lang="en">Performance Sampling</p></div>
+      </header>
+      <div class="sampling-body">
+        <div class="sample-context">
+          <div class="current"><span>当前滤镜</span><strong id="sample-current"></strong><span id="sample-original" hidden></span></div>
+          <p id="sample-playback"></p>
+        </div>
+        <label>目标档位
+          <select id="sample-mode" aria-label="目标档位">
+            <option value="720/30">720p / 30 FPS</option>
+            <option value="1080/30">1080p / 30 FPS</option>
+            <option value="1080/60">1080p / 60 FPS</option>
+          </select>
+        </label>
+        <label>片段起点（秒）<input id="sample-segment" type="number" min="0" step="any" value="5"></label>
+        <hr>
+        <h2>采样模式</h2>
+        <button type="button" class="sample-mode" data-sample="smoke">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 12h4l3-7 4 14 3-7h4"/></svg>
+          <span class="mode-name">冒烟测试<small class="sample-sub bilingual-only" lang="en">Smoke Test</small></span><small class="sample-sub">12 秒</small>
+          <svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="3"/><path d="m10 9 5 3-5 3Z"/></svg>
+        </button>
+        <button type="button" class="sample-mode" data-sample="comparison">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 12h4l3-7 4 14 3-7h4"/></svg>
+          <span class="mode-name">对照测试<small class="sample-sub bilingual-only" lang="en">Comparison Test</small></span><small class="sample-sub">60 秒 × 3</small>
+          <svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="3"/><path d="m10 9 5 3-5 3Z"/></svg>
+        </button>
+        <button type="button" class="sample-mode" data-sample="stability">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 12h4l3-7 4 14 3-7h4"/></svg>
+          <span class="mode-name">稳定测试<small class="sample-sub bilingual-only" lang="en">Stability Test</small></span><small class="sample-sub">15 分钟</small>
+          <svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="3"/><path d="m10 9 5 3-5 3Z"/></svg>
+        </button>
+      </div>
+      <footer class="sampling-foot">
+        <div class="links sample-tools"><button type="button" data-sample="inspect">检测视频</button><button type="button" data-sample="stop">停止</button><button type="button" data-sample="export" title="分享前请检查视频、设备和滤镜信息。">导出 JSON</button></div>
+        <p id="sample-status" role="status" tabindex="0"></p>
+        <p id="sample-feedback" role="status" tabindex="0" hidden></p>
+      </footer>
+    </section>
+    <dialog id="save-preset">
+      <form method="dialog">
+        <h2><label for="preset-name">输入自定义预设名称</label></h2>
+        <input id="preset-name" type="text" maxlength="60" required autofocus>
+        <div class="links">
+          <button type="submit" value="cancel" formnovalidate>取消</button>
+          <button type="submit" value="save" class="primary">另存预设</button>
+        </div>
+      </form>
+    </dialog>
+  </main>
+</body>
+</html>

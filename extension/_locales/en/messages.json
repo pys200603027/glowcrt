@@ -1,0 +1,11 @@
+{
+  "description": {
+    "message": "Watch Bilibili videos with classic CRT TV and studio monitor effects for vintage animation and pixel art games."
+  },
+  "toggleFilter": {
+    "message": "Toggle GlowCRT filter"
+  },
+  "compareOriginal": {
+    "message": "Compare with the original video"
+  }
+}

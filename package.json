@@ -1,0 +1,28 @@
+{
+  "name": "glowcrt",
+  "version": "0.12.0",
+  "private": true,
+  "scripts": {
+    "check:docs": "node --test tests/contributing.mjs",
+    "check:localization": "node scripts/check-localization.mjs",
+    "build": "npm run check:localization && node scripts/prepare.mjs && tsc -p tsconfig.json && tsc -p tsconfig.manager.json && tsc -p tsconfig.worker.json && tsc -p tsconfig.popup.json && tsc -p tsconfig.help.json",
+    "check": "node scripts/check.mjs",
+    "pack:local": "npm run build && npm run check && node scripts/package.mjs",
+    "lint": "eslint src scripts tests eslint.config.mjs",
+    "format": "prettier --write eslint.config.mjs \"scripts/*.mjs\" \"tests/**/*.{mjs,ts}\" \"src/**/*.ts\" \"!src/**/*.generated.ts\"",
+    "format:check": "prettier --check eslint.config.mjs \"scripts/*.mjs\" \"tests/**/*.{mjs,ts}\" \"src/**/*.ts\" \"!src/**/*.generated.ts\"",
+    "check:architecture": "node --test tests/architecture.mjs",
+    "test": "node --test tests/contracts.mjs tests/architecture.mjs tests/contributing.mjs",
+    "test:browser": "node tests/browser.mjs",
+    "verify": "npm run build && npm run check && npm run lint && npm run format:check && npm test",
+    "test:structure": "node tests/structure.mjs"
+  },
+  "devDependencies": {
+    "@typescript-eslint/parser": "8.77.0",
+    "eslint": "10.17.0",
+    "playwright-core": "1.65.1",
+    "prettier": "3.9.10",
+    "typescript": "5.9.3"
+  },
+  "license": "GPL-3.0-only"
+}

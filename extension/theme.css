@@ -1,0 +1,20 @@
+html.retrocrt-ui { color-scheme: light; }
+html.retrocrt-ui[data-theme="dark"] { color-scheme: dark; }
+@media (prefers-color-scheme: dark) {
+  html.retrocrt-ui:not([data-theme="light"]) {
+    color-scheme: dark;
+    --bg:#171e25;
+    --surface:#202a33;
+    --raised:#293640;
+    --text:#edf3f7;
+    --muted:#afbfcb;
+    --line:#43525e;
+    --accent-text:#93e1f5;
+    --selected:#173c49;
+    --hover:#2d3b46;
+    --track:#596975;
+    --warn:#efc481;
+    --danger:#ffaaa6;
+    --focus:#72d4ee;
+  }
+}

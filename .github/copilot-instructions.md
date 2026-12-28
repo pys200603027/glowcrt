@@ -1,0 +1,1 @@
+Read the shared [GlowCRT instructions](../AGENTS.md) before making or reviewing changes. Follow the linked guides for the affected module. In reviews, flag ownership violations, lost edits and checks that were weakened or skipped. Report the tests actually run.
