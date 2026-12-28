@@ -45,7 +45,8 @@ Save your edits and make a full backup in Settings. Keep it private. Use the sam
 <details>
 <summary>Preview the Chrome toolbar popup in light and dark modes</summary>
 
-![Light mode with English labels](docs/popup-light.png) ![Dark mode with Simplified Chinese labels](docs/popup-dark.png)
+[<img src="docs/popup-light.png" width="48%" alt="Light mode with English labels">](docs/popup-light.png)
+[<img src="docs/popup-dark.png" width="48%" alt="Dark mode with Simplified Chinese labels">](docs/popup-dark.png)
 
 </details>
 

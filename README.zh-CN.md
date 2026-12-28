@@ -45,7 +45,8 @@ GlowCRT 原名 RetroCRT。更换加载目录可能产生新的扩展 ID。切换
 <details>
 <summary>查看 Chrome 工具栏弹窗的浅色和深色实机截图</summary>
 
-![浅色模式，英文界面](docs/popup-light.png) ![深色模式，简体中文界面](docs/popup-dark.png)
+[<img src="docs/popup-light.png" width="48%" alt="浅色模式，英文界面">](docs/popup-light.png)
+[<img src="docs/popup-dark.png" width="48%" alt="深色模式，简体中文界面">](docs/popup-dark.png)
 
 </details>
 
