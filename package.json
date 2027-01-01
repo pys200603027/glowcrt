@@ -18,7 +18,7 @@
     "test:structure": "node tests/structure.mjs"
   },
   "devDependencies": {
-    "@typescript-eslint/parser": "8.77.0",
+    "@typescript-eslint/parser": "8.79.0",
     "eslint": "10.17.0",
     "playwright-core": "1.66.1",
     "prettier": "3.10.3",
