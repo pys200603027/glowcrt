@@ -47,9 +47,9 @@ namespace RetroCrt {
         "v0.12.0 RC1 · 對齊參數控制項，輸入無效值後保留提示，區分未儲存確認的三種操作。",
       ],
       [
-        "P3-5B · 精确参数输入、Chrome 快捷键、滤镜搜索与切换确认保护。",
-        "P3-5B · Precise input, Chrome shortcuts, library search and safer switch confirmation.",
-        "P3-5B · 精確參數輸入、Chrome 快速鍵、濾鏡搜尋與切換確認保護。",
+        "P3-5B · 精确参数输入、Edge 快捷键、滤镜搜索与切换确认保护。",
+        "P3-5B · Precise input, Edge shortcuts, library search and safer switch confirmation.",
+        "P3-5B · 精確參數輸入、Edge 快速鍵、濾鏡搜尋與切換確認保護。",
       ],
       [
         "P3-4 · 设置中心、全局主题及语言、资源管理与第三方声明。",
@@ -57,9 +57,9 @@ namespace RetroCrt {
         "P3-4 · 設定中心、全域主題及語言、資源管理與第三方聲明。",
       ],
       [
-        "P3-3 · Chrome 工具栏弹窗与品牌图标。",
-        "P3-3 · Chrome toolbar popup and brand icons.",
-        "P3-3 · Chrome 工具列彈出視窗與品牌圖示。",
+        "P3-3 · Edge 工具栏弹窗与品牌图标。",
+        "P3-3 · Edge toolbar popup and brand icons.",
+        "P3-3 · Edge 工具列彈出視窗與品牌圖示。",
       ],
       [
         "P3-2 · 推荐滤镜发现及双语参数控件。",

@@ -603,7 +603,7 @@ namespace RetroCrt {
   });
   byId("open-shortcuts").addEventListener("click", () => {
     void browser.tabs
-      .create({ url: "chrome://extensions/shortcuts" })
+      .create({ url: "edge://extensions/shortcuts" })
       .catch(() => showFeedback(byId("shortcut-result"), RetroCrt.uiLabels.shortcutOpenFailed, true));
   });
   window.addEventListener("focus", () => void refreshShortcuts());

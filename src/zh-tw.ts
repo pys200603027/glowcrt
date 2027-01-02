@@ -104,12 +104,12 @@ namespace RetroCrt {
     "NTSC 解码后应用的模拟 CRT 伽马。": "NTSC 解碼後套用的模擬 CRT 伽瑪。",
     "P3-2 · 推荐滤镜发现及双语参数控件。 Recommended filters and bilingual picture controls.":
       "P3-2 · 推薦濾鏡發現及雙語參數控制項。 Recommended filters and bilingual picture controls.",
-    "P3-3 · Chrome 工具栏弹窗与品牌图标。 Chrome toolbar popup and brand icons.":
-      "P3-3 · Chrome 工具列彈出視窗與品牌圖示。 Chrome toolbar popup and brand icons.",
+    "P3-3 · Edge 工具栏弹窗与品牌图标。 Edge toolbar popup and brand icons.":
+      "P3-3 · Edge 工具列彈出視窗與品牌圖示。 Edge toolbar popup and brand icons.",
     "P3-4 · 设置中心、全局主题及语言、资源管理与第三方声明。 Settings center, appearance, language, library and third-party notices.":
       "P3-4 · 設定中心、全局佈景主題及語言、資源管理與第三方聲明。 Settings center, appearance, language, library and third-party notices.",
-    "P3-5B · 精确参数输入、Chrome 快捷键、滤镜搜索与切换确认保护。 Precise input, Chrome shortcuts, library search and safer switch confirmation.":
-      "P3-5B · 精確參數輸入、Chrome 快速鍵、濾鏡搜尋與切換確認保護。 Precise input, Chrome shortcuts, library search and safer switch confirmation.",
+    "P3-5B · 精确参数输入、Edge 快捷键、滤镜搜索与切换确认保护。 Precise input, Edge shortcuts, library search and safer switch confirmation.":
+      "P3-5B · 精確參數輸入、Edge 快速鍵、濾鏡搜尋與切換確認保護。 Precise input, Edge shortcuts, library search and safer switch confirmation.",
     [uiLabels.passConflict]: "Pass 聲明衝突",
     "Quílez 插值": "Quílez 插值",
     "RC2-A · 稳定布局、单页参数、Popup 全部滤镜搜索与采样。 Stable layout, unified parameters, full filter search and sampling in the popup.":
@@ -275,8 +275,8 @@ namespace RetroCrt {
     "图形上下文恢复中，暂时显示原画": "圖形上下文還原中，暫時顯示原畫",
     圆角尺寸: "圓角尺寸",
     圆角边缘过渡: "圓角邊緣過渡",
-    "在 Chrome 中管理": "在 Chrome 中管理",
-    "在 Chrome 的扩展程序快捷键页面分配按键。": "在 Chrome 的擴充功能快速鍵頁面分配按鍵。",
+    "在 Edge 中管理": "在 Edge 中管理",
+    "在 Edge 的扩展程序快捷键页面分配按键。": "在 Edge 的擴充功能快速鍵頁面分配按鍵。",
     "在 LCD 伽马处理前给颜色加上黑位偏移。": "在 LCD 伽瑪處理前給色彩加上黑位偏移。",
     "在线性化之前提高输入颜色的增益。": "在線性化之前提高輸入色彩的增益。",
     "在线性化后加入均匀底光。": "在線性化後加入均勻底光。",
@@ -756,8 +756,8 @@ namespace RetroCrt {
       "請先打開影片播放器內的 GlowCRT，儲存或放棄修改後再切換。",
     "请先播放视频再检测。": "請先播放影片再檢測。",
     "请先退出原画对比并开启滤镜。": "請先退出原畫對照並開啟濾鏡。",
-    "请在前台打开可播放的 B 站视频。Chrome 需支持视频帧回调。":
-      "請在前台打開可播放的 B 站影片。Chrome 需支援影片影格回呼。",
+    "请在前台打开可播放的 B 站视频。Edge 需支持视频帧回调。":
+      "請在前台打開可播放的 B 站影片。Edge 需支援影片影格回呼。",
     [uiLabels.editUnavailable]: "請在目前濾鏡可用時調整參數。",
     [uiLabels.previewRequired]: "請在目前濾鏡正常預覽時調整參數。",
     "请等待播放器完成当前操作。": "請等待播放器完成目前操作。",

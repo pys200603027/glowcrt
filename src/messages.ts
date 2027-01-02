@@ -240,9 +240,9 @@ namespace RetroCrt {
     ],
     sampleProgress: ["{0} · {1} / {2} 秒", "{0} · {1} / {2} s", "{0} · {1} / {2} 秒"],
     sampleForeground: [
-      "请在前台打开可播放的 B 站视频。Chrome 需支持视频帧回调。",
-      "Open a playable Bilibili video in the foreground. Chrome must support video frame callbacks.",
-      "請在前景開啟可播放的 B 站影片。Chrome 需支援影格回呼。",
+      "请在前台打开可播放的 B 站视频。Edge 需支持视频帧回调。",
+      "Open a playable Bilibili video in the foreground. Edge must support video frame callbacks.",
+      "請在前景開啟可播放的 B 站影片。Edge 需支援影格回呼。",
     ],
     sampleTarget: [
       "当前解码 {0}×{1}、{2} 倍速。需要 {3}×{4}、1 倍速。",
